@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ExpenseTracker Web</title>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>ExpenseTracker Web</h1>
+    <a href="/">Home</a>
+    <a href="/add">Add Expense</a>
+    <a href="/summary">Monthly Summary</a>
+    <hr>
+    {% block content %}{% endblock %}
+</body>
+</html>

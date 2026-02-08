@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Monthly Summary</h2>
+
+{% if monthly %}
+<h3>Month-wise Total</h3>
+<table>
+    <tr>
+        <th>Month</th>
+        <th>Total Amount</th>
+    </tr>
+    {% for month, total in monthly.items() %}
+    <tr>
+        <td>{{ month }}</td>
+        <td>{{ total }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>No expenses to summarize.</p>
+{% endif %}
+
+{% if category_summary %}
+<h3>Category-wise Total</h3>
+<table>
+    <tr>
+        <th>Category</th>
+        <th>Total Amount</th>
+    </tr>
+    {% for category, total in category_summary.items() %}
+    <tr>
+        <td>{{ category }}</td>
+        <td>{{ total }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endif %}
+{% endblock %}
